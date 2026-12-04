@@ -18,7 +18,7 @@ To work with 2D or 3D grids, use the `XYZ` utility in this repo.
 
 To find the shortest route from among many complicated possibilities, use a breadth-first-search (BFS), available in the `XYZ` utility. To make a fast and successful BFS, find a way to represent the state of the current position of an incomplete route in the simplest terms possible - for any given state, the fastest path from that state should always be the same.
 
-To find the total number of possibilities of something, use a recursive function that explores the immediately children of the possibility tree. If the computation involves ranges of numbers, see if you can run your computations on ranges of numbers (using the `Range` class) instead of recursively running computations on a single number at a time.
+To find the total number of possibilities of something, use a recursive function that explores the immediate children of the possibility tree. If the computation involves ranges of numbers, see if you can run your computations on ranges of numbers (using the `Range` class) instead of recursively running computations on a single number at a time.
 
 When making a recursive function, always start it with returning a value if the current state is a leaf (on the metaphorical tree).
 
