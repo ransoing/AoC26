@@ -1,6 +1,6 @@
 import { sum } from 'lodash';
 import { isPointInPolygon } from 'geolib';
-import { outputAnswers } from '../output-answers';
+import { NO_EXPECTED_EXAMPLE_SOLUTION, outputAnswersIndividually, outputAnswersTogether } from '../output-answers';
 import { parseAsXyGrid } from '../util/grid';
 import { product } from '../util/math';
 import { countDiffs } from '../util/misc';
@@ -12,6 +12,9 @@ import { findInsertIndexBinary } from '../util/search';
 import { XYZ } from '../util/xyz';
 const areaOfPolygon = require( 'area-polygon' );
 
+// use either `solve` and `outputAnswersIndividually` for separate part 1 and part 2 solutions,
+// or `solveBothParts` and `outputAnswersTogether` for a single solution function that returns both parts as a two-element array
+
 function solve( input: string ) {
     // const blocks = input.split( '\n\n' ).map( block => block.split('\n') );
     // const steps = input.split( '\n' ).map( line => line.split(',') );
@@ -19,7 +22,7 @@ function solve( input: string ) {
     // const grid = parseAsXyGrid( input );
 }
 
-outputAnswers({
+outputAnswersIndividually({
     part1: {
         solver: ( input: string ) => solve( input ),
         expectedExampleSolution: null, // define this
@@ -32,4 +35,21 @@ outputAnswers({
         exampleInputPath: `${__dirname}/example-input`,
         fullInputPath: `${__dirname}/full-input`
     }
+});
+
+
+function solveBothParts( input: string ): [any, any] {
+    // const blocks = input.split( '\n\n' ).map( block => block.split('\n') );
+    // const steps = input.split( '\n' ).map( line => line.split(',') );
+    // const lines = input.split( '\n' );
+    // const grid = parseAsXyGrid( input );
+
+    return [null, null];
+}
+
+outputAnswersTogether({
+    solver: ( input: string ) => solveBothParts( input ),
+    expectedExampleSolutions: [null, NO_EXPECTED_EXAMPLE_SOLUTION], // define this
+    exampleInputPath: `${__dirname}/example-input`,
+    fullInputPath: `${__dirname}/full-input`
 });
