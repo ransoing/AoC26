@@ -8,7 +8,7 @@ function solve( input: string, removeNewlines = false ) {
     const lines = input.split( '\n' ).map( l => l.split('') );
 
     return sum(
-        lines.map( (steps, l) => {
+        lines.map( steps => {
             // try pattern lengths, starting with a length equal to the number of unique letters in the line, up to the length of the line,
             // stopping as soon as we find one that works
             for ( let patternLength = 1; patternLength <= steps.length; patternLength++ ) {
